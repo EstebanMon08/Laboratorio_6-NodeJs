@@ -13,7 +13,11 @@ const server = http.createServer(async (req, res) => {
 
   if (req.url === "/info") {
     res.writeHead(200, { "Content-Type": "application/json" })
-    res.end("Ruta de información")
+    res.end(JSON.stringify({
+      mensaje: "Ruta de información",
+      curso: "Sistemas y Tecnologías Web",
+      tecnologia: "Node.js"
+    }))
     return
   }
 
@@ -25,8 +29,24 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
+  if (req.url === "/saludo") {
+    res.writeHead(200, { "Content-Type": "text/plain" })
+    res.end("¡Hola! Bienvenido al servidor del laboratorio 6.")
+    return
+  }
+  
+  if (req.url === "/api/status") {
+    res.writeHead(200, { "Content-Type": "application/json" })
+    res.end(JSON.stringify({
+      ok: true,
+      status: "activo",
+      puerto: PORT
+    }))
+    return
+  }
+
   res.writeHead(404, { "Content-Type": "text/plain" })
-  res.end("Ruta no encontrada")
+  res.end(`Ruta no encontrada: ${req.url}`)
 })
 
 server.listen(PORT, () => {
